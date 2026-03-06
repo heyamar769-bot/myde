@@ -16,9 +16,12 @@ flex-direction:column;
 background:linear-gradient(135deg,#ff9a9e,#fad0c4);
 font-family:Arial;
 overflow:hidden;
+text-align:center;
 }
 
-h1{
+/* First page */
+
+#page1 h1{
 font-size:60px;
 color:white;
 text-shadow:0 0 20px pink;
@@ -57,24 +60,72 @@ animation:fall 6s linear;
 100%{top:110%;}
 }
 
+/* Second page */
+
+#page2{
+display:none;
+flex-direction:column;
+align-items:center;
+color:white;
+}
+
+#page2 h1{
+font-size:50px;
+margin-bottom:20px;
+}
+
+#page2 img{
+width:300px;
+height:300px;
+object-fit:cover;
+border-radius:20px;
+box-shadow:0 0 20px black;
+}
+
+#page2 p{
+font-size:22px;
+max-width:600px;
+}
+
 </style>
 </head>
 
 <body>
 
+<!-- PAGE 1 -->
+<div id="page1">
 <h1>🎉 Happy Birthday To You 🎉</h1>
-
 <div id="gift">🎁</div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2">
+<h1>Happy Birthday My Special One 💖</h1>
+
+<img src="photo.jpg">
+
+<p>
+Wishing you a day filled with happiness, love and surprises.
+You deserve the most beautiful moments today and always. 🎂
+</p>
+</div>
 
 <script>
+
+/* show gift after 5 seconds */
 
 setTimeout(()=>{
 document.getElementById("gift").style.display="block";
 },5000);
 
+/* click gift → show second page */
+
 document.getElementById("gift").onclick=function(){
-window.location.href="photo.html";
-}
+document.getElementById("page1").style.display="none";
+document.getElementById("page2").style.display="flex";
+};
+
+/* floating hearts */
 
 setInterval(()=>{
 let h=document.createElement("div");
@@ -86,60 +137,6 @@ setTimeout(()=>h.remove(),6000);
 },300);
 
 </script>
-
-</body>
-</html>
-<!DOCTYPE html>
-<html>
-<head>
-<title>Special For You 💖</title>
-
-<style>
-
-body{
-margin:0;
-height:100vh;
-display:flex;
-justify-content:center;
-align-items:center;
-flex-direction:column;
-background:linear-gradient(135deg,#ff758c,#ff7eb3);
-font-family:Arial;
-text-align:center;
-color:white;
-}
-
-h1{
-font-size:50px;
-margin-bottom:20px;
-}
-
-img{
-width:300px;
-height:300px;
-object-fit:cover;
-border-radius:20px;
-box-shadow:0 0 20px black;
-}
-
-p{
-font-size:22px;
-max-width:600px;
-}
-
-</style>
-</head>
-
-<body>
-
-<h1>Happy Birthday My Special One 💖</h1>
-
-<img src="photo.jpg">
-
-<p>
-Wishing you a day filled with happiness, love and surprises.
-You deserve the most beautiful moments today and always. 🎂
-</p>
 
 </body>
 </html>
